@@ -44,6 +44,21 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Licencing
         public virtual string Signature { get; set; }
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
     }
+
+    public class LicenceAudit
+    {
+        public string? LicenceID { get; set; }
+        public string? ResourceID { get; set; }
+        public string? CompanyName { get; set; }
+        public int? CALs { get; set; }
+        public string? DatabaseVersion { get; set; }
+        public string? ClientVersion { get; set; }
+        public string? JiwaUsername { get; set; }
+        public string? Hostname { get; set; }
+        public string? ProcessName { get; set; }
+        public string? NTUserName { get; set; }
+        public string? IPAddress { get; set; }
+    }
 }
 #endregion
 public class CustomerName
@@ -112,6 +127,14 @@ public class LicenceRenewGETRequest : IReturn<List<JiwaFinancials.Jiwa.JiwaServi
 {
     public string CompanyName { get; set; }
     public string? Version { get; set; }
+}
+
+[Route("/licenceaudit", "POST")]
+[ApiResponse(Description = "OK", StatusCode = 201)]
+[ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+[ApiResponse(Description = "Not authorised", StatusCode = 403)]
+public class LicenceAuditPOSTRequest : JiwaFinancials.Jiwa.JiwaServiceModel.Licencing.LicenceAudit, IReturnVoid
+{
 }
 
 public class WebDownloadLink
